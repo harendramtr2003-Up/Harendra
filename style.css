@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root{--navy:#102a43;--blue:#176b87;--teal:#0f8b8d;--ink:#243b53;--muted:#627d98;--bg:#f3f7fa;--line:#d9e2ec;--white:#fff;--red:#c62828;--yellow:#fff3cd;--shadow:0 8px 24px rgba(16,42,67,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+.top-header{background:linear-gradient(120deg,#102a43,#176b87);color:#fff;padding:22px max(5%,calc((100% - 1200px)/2)) 16px;overflow:hidden}
+.brand-row{display:flex;align-items:center;gap:13px}
+.brand-mark{width:46px;height:46px;border-radius:14px;background:#fff;color:#0f8b8d;display:grid;place-items:center;font-size:36px;font-weight:800;line-height:1}
+.brand-copy h1{font:800 clamp(23px,4vw,34px) 'Manrope',sans-serif;margin:0;letter-spacing:.2px}
+.brand-copy p{margin:2px 0 0;color:#c9e8ef;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.marquee-window{margin-top:17px;width:100%;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(255,255,255,.2);padding:9px 0}
+.marquee-text{display:inline-block;min-width:max-content;padding-left:100%;font:800 17px 'Manrope',sans-serif;letter-spacing:2px;color:#f7d774;animation:ganesh-marquee 19s linear infinite}
+@keyframes ganesh-marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.medical-quote{margin:12px 0 0;text-align:center;color:#e5f4f7;font-style:italic;font-size:14px}
+.main-nav{background:#fff;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 4%;box-shadow:0 3px 12px rgba(16,42,67,.06);position:sticky;top:0;z-index:10}
+.main-nav a{color:var(--navy);text-decoration:none;font-weight:700;font-size:13px;padding:9px 14px;border-radius:8px}
+.main-nav a:hover{background:#e8f4f7;color:var(--teal)}
+.container{max-width:1200px;margin:0 auto;padding:28px 22px 55px}
+.section{margin-bottom:42px;scroll-margin-top:80px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;margin:0 0 17px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--teal);margin:0 0 5px}
+h2,h3{font-family:'Manrope',sans-serif;color:var(--navy)}
+h2{font-size:25px;margin:0}
+h3{font-size:17px;margin:0}
+.date-chip{background:#e4f2f5;color:var(--blue);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}
+.stat-card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.stat-card{padding:19px}
+.stat-card span{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.stat-card strong{display:block;color:var(--navy);font:800 27px 'Manrope',sans-serif;margin-top:7px}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{padding:20px;margin-bottom:16px}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.small-note,.table-help{color:var(--muted);font-size:12px}
+.alert-list{display:grid;gap:8px}
+.alert-item{padding:11px 13px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;background:#f4f8fb;border-left:4px solid var(--blue)}
+.alert-item strong{display:block;color:var(--navy)}
+.alert-item small{color:inherit;opacity:.85}
+.expiry-blink{background:#ffe1e1!important;color:#8f1010!important;border-left-color:#c62828!important;animation:alert-blink 1s steps(2,start) infinite}
+.expired{background:#b91c1c!important;color:white!important;border-left-color:#7f1d1d!important;animation:alert-blink .8s steps(2,start) infinite}
+.expiry-warning{background:#fff3cd!important;color:#795600!important;border-left-color:#e0a800!important}
+@keyframes alert-blink{to{visibility:hidden}}
+.empty-state{color:var(--muted);font-size:13px;text-align:center;padding:15px}
+.form-title{margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#486581;font-weight:700}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;font:14px 'DM Sans',sans-serif;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,139,141,.12)}
+.form-action{display:flex;align-items:end}
+.btn{border:0;border-radius:8px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:13px}
+.primary{background:var(--teal);color:white}
+.primary:hover{background:#0b7072}
+.table-panel{padding-bottom:15px}
+.search-input{max-width:250px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}
+th{text-align:left;background:#f0f6f8;color:#486581;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:12px 10px}
+td{padding:12px 10px;border-bottom:1px solid #edf2f7;vertical-align:middle}
+tbody tr:hover{background:#f8fbfc}
+.status-pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
+.status-normal{background:#e4f5eb;color:#167044}
+.status-warning{background:#fff0c2;color:#805b00}
+.status-danger{background:#ffdada;color:#a31313}
+.delete-btn{border:0;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:7px 9px;font-weight:700;cursor:pointer}
+.billing-grid{grid-template-columns:2fr 1fr 2fr 1fr auto;align-items:end}
+.bill-preview{background:#eef8f8;padding:10px 13px;border-radius:8px;display:flex;flex-direction:column;gap:4px}
+.bill-preview span{font-size:11px;color:var(--muted)}
+.bill-preview strong{font:800 20px 'Manrope',sans-serif;color:var(--teal)}
+.owner-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+.full-field{grid-column:1/-1}
+.owner-preview{background:linear-gradient(160deg,#fff,#eff8f8)}
+.owner-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#dff3f2;color:var(--teal);font-size:32px;font-weight:800;margin-bottom:14px}
+.owner-preview h3{font-size:22px;margin:3px 0}
+.owner-preview>p:not(.eyebrow){margin:0 0 16px;color:var(--muted);font-size:13px}
+.owner-detail{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:10px 0;font-size:12px}
+.owner-detail span{color:var(--muted);flex:0 0 95px}
+.owner-detail strong{text-align:right;overflow-wrap:anywhere;color:var(--navy)}
+footer{text-align:center;background:var(--navy);color:#c9dce8;padding:18px;font-size:12px}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}.billing-grid{grid-template-columns:1fr 1fr}.owner-layout{grid-template-columns:1fr}}
+@media(max-width:620px){.container{padding:22px 13px 40px}.top-header{padding-inline:17px}.dashboard-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}.billing-grid{grid-template-columns:1fr 1fr}.section-heading{align-items:start;gap:10px}.stat-card{padding:15px}.stat-card strong{font-size:23px}.main-nav{position:static}.main-nav a{padding:8px 10px}}
+@media(max-width:420px){.form-grid,.billing-grid{grid-template-columns:1fr}.stats-grid{gap:9px}.brand-copy h1{font-size:22px}.panel{padding:15px}.marquee-text{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.marquee-text,.expiry-blink,.expired{animation:none}}
+
+/* Udhar chamber */
+.payment-grid{grid-template-columns:1fr 1fr}
+.udhar-stats .stat-card strong{font-size:24px}
+.customer-balance{border-left-color:#d97706;background:#fff8e6}
+.customer-clear{border-left-color:#0f8b5b;background:#eaf8f0}
+@media(max-width:620px){.payment-grid{grid-template-columns:1fr}}
+
+
+/* ==================================================
+   NEW ADDITIONS: HEADER OWNER CONTACT + HOVER ACTIONS
+   Existing styles above are intentionally preserved.
+   ================================================== */
+
+/* Header owner contact - upper right corner */
+.top-header {
+  position: relative;
+}
+
+.header-owner-contact {
+  position: absolute;
+  top: 24px;
+  right: max(5%, calc((100% - 1200px) / 2));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 10px;
+  background: rgba(255,255,255,.10);
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(0,0,0,.10);
+  z-index: 2;
+}
+
+.header-owner-contact strong {
+  font: 800 14px 'Manrope', sans-serif;
+  letter-spacing: .2px;
+}
+
+.header-owner-contact a {
+  color: #e5f4f7;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header-owner-contact a:hover {
+  color: #f7d774;
+  text-decoration: underline;
+}
+
+/* Move the scrolling brand text from LEFT to RIGHT */
+.marquee-text {
+  padding-left: 0;
+  animation: ganesh-marquee-left-to-right 19s linear infinite;
+}
+
+@keyframes ganesh-marquee-left-to-right {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+/* Smooth hover interaction for cards, blocks and containers */
+.stat-card,
+.panel,
+.owner-preview,
+.alert-item,
+.bill-preview,
+.owner-detail,
+.main-nav a,
+.btn,
+.delete-btn {
+  transition: transform .22s ease, box-shadow .22s ease,
+              border-color .22s ease, background-color .22s ease;
+}
+
+.stat-card:hover,
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(16,42,67,.13);
+  border-color: #9fcbd3;
+}
+
+.alert-item:hover,
+.bill-preview:hover,
+.owner-detail:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(16,42,67,.09);
+}
+
+.main-nav a:hover,
+.btn:hover,
+.delete-btn:hover {
+  transform: translateY(-2px);
+}
+
+.stat-card,
+.panel {
+  will-change: transform;
+}
+
+/* Keep header contact clear on tablets and mobile phones */
+@media (max-width: 620px) {
+  .top-header {
+    padding-top: 18px;
+  }
+
+  .header-owner-contact {
+    position: static;
+    width: fit-content;
+    margin: 14px 0 0 auto;
+    align-items: flex-end;
+  }
+
+  .brand-row {
+    padding-right: 0;
+  }
+
+  .marquee-window {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-text {
+    animation: none;
+    transform: none;
+  }
+
+  .stat-card,
+  .panel,
+  .owner-preview,
+  .alert-item,
+  .bill-preview,
+  .owner-detail,
+  .main-nav a,
+  .btn,
+  .delete-btn {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   FINAL ADDITION: MARQUEE RIGHT TO LEFT
+   Existing code remains unchanged.
+   ========================================== */
+
+.marquee-text {
+    padding-left: 100%;
+    animation: ganesh-marquee 19s linear infinite;
+}
+

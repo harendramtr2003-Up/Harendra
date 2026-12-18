@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganesh Medical Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">+</div>
+      <div class="brand-copy">
+        <h1>Ganesh Medical Store</h1>
+        <p>Care • Trust • Health</p>
+      </div>
+    </div>
+
+      <div class="header-owner-contact">
+        <strong>Pro. Rakesh Kumar</strong>
+        <a href="tel:9520198005">Ph. No. 9520198005</a>
+      </div>
+    <div class="marquee-window" aria-label="Ganesh Medical Store">
+      <div class="marquee-text">GANESH MEDICAL STORE • YOUR HEALTH, OUR FIRST PRIORITY • QUALITY MEDICINES, CARING SERVICE •</div>
+    </div>
+    <p class="medical-quote">“A healthy life begins with the right care and the right medicine.”</p>
+  </header>
+
+  <nav class="main-nav">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#medicines">Medicines</a>
+    <a href="#billing">Billing</a>
+    <a href="#sales">Sales</a>
+    <a href="#udhar">Udhar Chamber</a>
+    <a href="#owner">Owner Details</a>
+  </nav>
+
+  <main class="container">
+    <section id="dashboard" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">STORE OVERVIEW</p><h2>Dashboard</h2></div>
+        <span class="date-chip" id="todayDate"></span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total Medicines</span><strong id="totalMedicines">0</strong></article>
+        <article class="stat-card"><span>Total Stock Units</span><strong id="totalStock">0</strong></article>
+        <article class="stat-card"><span>Total Sales</span><strong id="totalSales">₹0.00</strong></article>
+        <article class="stat-card"><span>Low Stock Items</span><strong id="lowStockCount">0</strong></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-heading"><h3>Expiry Alerts</h3><span class="small-note">Priority: next 60 days</span></div>
+          <div id="expiryAlerts" class="alert-list"><p class="empty-state">No expiry alerts.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h3>Low Stock Alerts</h3></div>
+          <div id="lowStockAlerts" class="alert-list"><p class="empty-state">No low-stock medicines.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="medicines" class="section">
+      <div class="section-heading"><div><p class="eyebrow">INVENTORY</p><h2>Medicine Management</h2></div></div>
+      <article class="panel">
+        <h3 class="form-title">Add New Medicine</h3>
+        <form id="medicineForm" class="form-grid">
+          <label>Medicine Name<input id="medicineName" required placeholder="e.g. Paracetamol 500"></label>
+          <label>Batch Number<input id="batchNumber" required placeholder="Batch number"></label>
+          <label>Company / Manufacturer<input id="company" placeholder="Company name"></label>
+          <label>Supplier<input id="supplier" placeholder="Supplier name"></label>
+          <label>Category
+            <select id="category"><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Ointment</option><option>Other</option></select>
+          </label>
+          <label>Purchase Price (₹)<input id="purchasePrice" type="number" min="0" step="0.01" required></label>
+          <label>Selling Price (₹)<input id="sellingPrice" type="number" min="0" step="0.01" required></label>
+          <label>Stock Quantity<input id="stock" type="number" min="0" step="1" required></label>
+          <label>Low Stock Level<input id="minStock" type="number" min="0" value="5"></label>
+          <label>Rack / Shelf<input id="rack" placeholder="e.g. A-01"></label>
+          <label>Expiry Date<input id="expiryDate" type="date" required></label>
+          <div class="form-action"><button class="btn primary" type="submit">Add Medicine</button></div>
+        </form>
+      </article>
+
+      <article class="panel table-panel">
+        <div class="panel-heading"><h3>Medicine Inventory</h3><input id="medicineSearch" class="search-input" placeholder="Search medicine or batch..."></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Medicine</th><th>Batch</th><th>Company</th><th>Purchase</th><th>Selling</th><th>Stock</th><th>Expiry</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="medicineTable"><tr><td colspan="10" class="empty-state">No medicines added yet.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-help">Red blinking = expired or expires within 60 days. Yellow = expires within 61–90 days.</p>
+      </article>
+    </section>
+
+    <section id="billing" class="section">
+      <div class="section-heading"><div><p class="eyebrow">CHECKOUT</p><h2>Quick Billing</h2></div></div>
+      <article class="panel">
+        <form id="saleForm" class="form-grid billing-grid">
+          <label>Medicine<select id="saleMedicine" required><option value="">Select medicine</option></select></label>
+          <label>Quantity<input id="saleQuantity" type="number" min="1" step="1" required value="1"></label>
+          <label>Customer Name<input id="customerName" placeholder="Customer name"></label>
+          <label>Customer Mobile<input id="customerPhone" type="tel" inputmode="numeric" placeholder="Mobile number"></label>
+          <label>Payment Type<select id="salePaymentMode"><option value="cash">Paid / Cash</option><option value="udhar">Udhar / Credit</option></select></label>
+          <div class="bill-preview"><span>Estimated Total</span><strong id="billTotal">₹0.00</strong></div>
+          <div class="form-action"><button class="btn primary" type="submit">Complete Sale</button></div>
+        </form>
+        <p class="table-help">Expired medicines are automatically blocked from billing.</p>
+      </article>
+    </section>
+
+    <section id="sales" class="section">
+      <div class="section-heading"><div><p class="eyebrow">TRANSACTIONS</p><h2>Sales History</h2></div></div>
+      <article class="panel table-panel">
+        <div class="table-wrap">
+          <table><thead><tr><th>#</th><th>Medicine</th><th>Quantity</th><th>Rate</th><th>Total</th><th>Customer</th><th>Date & Time</th></tr></thead>
+          <tbody id="salesTable"><tr><td colspan="7" class="empty-state">No sales recorded yet.</td></tr></tbody></table>
+        </div>
+      </article>
+    </section>
+
+
+    <section id="udhar" class="section">
+      <div class="section-heading"><div><p class="eyebrow">CUSTOMER CREDIT LEDGER</p><h2>Udhar Chamber</h2></div></div>
+      <div class="stats-grid udhar-stats">
+        <article class="stat-card"><span>Total Udhar Given</span><strong id="totalUdharGiven">₹0.00</strong></article>
+        <article class="stat-card"><span>Total Payment Received</span><strong id="totalUdharPaid">₹0.00</strong></article>
+        <article class="stat-card"><span>Remaining Udhar</span><strong id="totalUdharBalance">₹0.00</strong></article>
+        <article class="stat-card"><span>Customers With Balance</span><strong id="udharCustomerCount">0</strong></article>
+      </div>
+      <div class="owner-layout">
+        <article class="panel">
+          <h3 class="form-title">Record Customer Payment</h3>
+          <form id="paymentForm" class="form-grid payment-grid">
+            <label>Select Customer<select id="paymentCustomer" required><option value="">Select customer</option></select></label>
+            <label>Payment Amount (₹)<input id="paymentAmount" type="number" min="0.01" step="0.01" required placeholder="Amount received"></label>
+            <label>Payment Method<select id="paymentMethod"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></label>
+            <label class="full-field">Note (optional)<input id="paymentNote" placeholder="Payment note / reference"></label>
+            <div class="form-action"><button class="btn primary" type="submit">Save Payment</button></div>
+          </form>
+        </article>
+        <article class="panel">
+          <h3 class="form-title">Customer Udhar Record</h3>
+          <p class="table-help">Udhar billing par customer ka naam aur mobile number bharna zaroori hai. Payment receive hone par balance automatic kam hoga.</p>
+          <div class="alert-list" id="udharSummary"><p class="empty-state">No outstanding customer balance.</p></div>
+        </article>
+      </div>
+      <article class="panel table-panel">
+        <div class="panel-heading"><h3>Customer Ledger</h3><input id="udharSearch" class="search-input" placeholder="Search customer name or mobile..."></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>#</th><th>Customer</th><th>Mobile</th><th>Total Udhar</th><th>Paid</th><th>Balance Due</th><th>Status</th></tr></thead>
+          <tbody id="udharTable"><tr><td colspan="7" class="empty-state">No udhar records yet.</td></tr></tbody></table>
+        </div>
+      </article>
+      <article class="panel table-panel">
+        <div class="panel-heading"><h3>Payment History</h3></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>#</th><th>Customer</th><th>Mobile</th><th>Amount Paid</th><th>Method</th><th>Note</th><th>Date & Time</th></tr></thead>
+          <tbody id="paymentHistoryTable"><tr><td colspan="7" class="empty-state">No payments recorded yet.</td></tr></tbody></table>
+        </div>
+      </article>
+    </section>
+
+    <section id="owner" class="section">
+      <div class="section-heading"><div><p class="eyebrow">STORE PROFILE</p><h2>Owner's Cabin</h2></div></div>
+      <div class="owner-layout">
+        <article class="panel">
+          <h3 class="form-title">Owner / Store Details</h3>
+          <form id="ownerForm" class="form-grid">
+            <label>Owner Name<input id="ownerName" required placeholder="Enter owner name"></label>
+            <label>Mobile Number<input id="ownerPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile number"></label>
+            <label>Email Address<input id="ownerEmail" type="email" placeholder="name@example.com"></label>
+            <label>Medical Store Name<input id="storeName" placeholder="Ganesh Medical Store"></label>
+            <label>GST Number<input id="ownerGst" placeholder="GST number (if applicable)"></label>
+            <label>Drug Licence Number<input id="drugLicense" placeholder="Licence number"></label>
+            <label class="full-field">Store Address<textarea id="ownerAddress" rows="3" placeholder="Full shop address"></textarea></label>
+            <label>Opening Time<input id="openingTime" type="time"></label>
+            <label>Closing Time<input id="closingTime" type="time"></label>
+            <div class="form-action"><button class="btn primary" type="submit">Save Owner Details</button></div>
+          </form>
+        </article>
+        <aside class="panel owner-preview">
+          <div class="owner-avatar">+</div>
+          <p class="eyebrow">STORE CONTACT CARD</p>
+          <h3 id="previewOwnerName">Owner Name</h3>
+          <p id="previewStoreName">Ganesh Medical Store</p>
+          <div class="owner-detail"><span>Phone</span><strong id="previewPhone">Not added</strong></div>
+          <div class="owner-detail"><span>Email</span><strong id="previewEmail">Not added</strong></div>
+          <div class="owner-detail"><span>GST</span><strong id="previewGst">Not added</strong></div>
+          <div class="owner-detail"><span>Drug Licence</span><strong id="previewLicense">Not added</strong></div>
+          <div class="owner-detail"><span>Address</span><strong id="previewAddress">Not added</strong></div>
+          <div class="owner-detail"><span>Store Hours</span><strong id="previewHours">Not added</strong></div>
+        </aside>
+      </div>
+      <p class="table-help">Owner details are saved in this browser on this device. This demo does not send or sync them to a server.</p>
+    </section>
+  </main>
+
+  <footer><p>© <span id="year"></span> Ganesh Medical Store · Care with responsibility.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
